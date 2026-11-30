@@ -2,7 +2,7 @@ from celery import Celery
 import time
 import os
 
-CELERY_BROKER = os.getenv("CELERY_BROKER")
+CELERY_BROKER = os.getenv("CELERY_BROKER", "redis://localhost:6379/0")
 
 celery_app = Celery(
     "tasks",

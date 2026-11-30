@@ -2,7 +2,7 @@ from fastapi import Depends, HTTPException
 from jose import jwt
 from sqlalchemy.orm import Session
 
-from database import get_session
+from src.core.database import get_session
 from models import User, UserRole
 from security import oauth2_scheme, SECRET_KEY
 

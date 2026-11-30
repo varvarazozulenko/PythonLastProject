@@ -4,8 +4,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from celery_app import send_welcome_email
-from database import get_session
-from limiter import limiter
+from core.database import get_session
+from core.limiter import limiter
 from models import User
 from schemas import UserRegister
 from security import hash_password, verify_password, create_token
@@ -13,7 +13,7 @@ from security import hash_password, verify_password, create_token
 router = APIRouter(prefix="/auth")
 
 
-@router.post("/register")
+@router.post("/register", response_model=dict, status_code=201)
 def register(data: UserRegister, session: Session = Depends(get_session)):
     existing = session.execute(
         select(User).where(User.email == data.email)
@@ -51,11 +51,4 @@ def login(
 
     return {"access_token": create_token(user.id), "token_type": "bearer"}
 
-
-# /login, /register
-"""
-1) Убрать роль из UserRegister и из создания пользователся user = User...
-2) Создать отдельный маршрут в admin.py PATCH /admin/users/{user_id}/role. Он принимает 
-{"role": "..."} и обновляет роль указнного user_id. ЭТОТ МАРШРУТ ЗАЩИЩЁН АДМИНОМ.
-"""
 

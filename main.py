@@ -15,16 +15,6 @@ from src.routes.posts import router as posts_router
 from src.routes.admin import router as admin_router
 from dependencies import get_current_user, require_role, UserRole
 
-def run_migrations():
-    try:
-        alembic_cfg = Config("alembic.ini")
-        command.upgrade(alembic_cfg, "head")
-        print(">>> МИГРАЦИИ БАЗЫ ДАННЫХ УСПЕШНО ПРИМЕНЕНЫ! <<<")
-    except Exception as e:
-        print(f">>> Ошибка при применении миграций: {e} <<<")
-
-run_migrations()
-
 app = FastAPI()
 
 app.state.limiter = limiter
